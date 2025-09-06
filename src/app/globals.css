@@ -2,134 +2,239 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ベーススタイル */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply transition-colors duration-300;
+  }
+
+  /* ダークモードの背景色 */
+  .dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
+}
+
+/* カスタムユーティリティ */
+@layer utilities {
+  /* テキストの行数制限 */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* カスタムアニメーション */
+  .animate-fadeIn {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-slideUp {
+    animation: slideUp 0.3s ease-out;
+  }
+}
+
+/* レイアウト */
 body {
   display: flex;
   flex-direction: column;
-  min-h-screen: 100vh;
+  min-height: 100vh;
   margin: 0;
-}
-
-header, footer {
-  position: relative;
-  left: 0;
-  right: 0;
-  width: 100%;
-  background-color: #1f2937;
-  color: white;
-  z-index: 1000;
-  text-align: center;
-  padding: 1rem 0;
-}
-
-header {
-  top: 0;
 }
 
 main {
   flex: 1;
-  margin-top: 0;
-  padding-bottom: 0;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-top: 4rem; /* ヘッダーの高さ分 */
 }
 
-footer {
-  bottom: 0;
-}
-
+/* タイポグラフィ */
 h1 {
-  font-size: 3rem; /* サイズを大きく調整 */
-  font-weight: bold;
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
+  @apply text-4xl md:text-5xl font-bold mb-6 dark:text-white;
 }
 
 h2 {
-  font-size: 2.5rem; /* サイズを大きく調整 */
-  font-weight: bold;
-  margin-top: 1.25rem;
-  margin-bottom: 0.75rem;
+  @apply text-3xl md:text-4xl font-bold mb-4 dark:text-white;
 }
 
 h3 {
-  font-size: 2rem; /* サイズを大きく調整 */
-  font-weight: bold;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
+  @apply text-2xl md:text-3xl font-bold mb-3 dark:text-white;
 }
 
 p {
-  font-size: 1.125rem; /* サイズを大きく調整 */
-  line-height: 1.75;
-  margin-bottom: 1rem;
+  @apply text-base md:text-lg leading-relaxed mb-4 dark:text-gray-300;
 }
 
+/* リスト */
 ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin-bottom: 1rem;
+  @apply list-disc pl-6 mb-4 dark:text-gray-300;
 }
 
 ul.grid {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+  @apply list-none p-0 m-0;
 }
 
 li {
-  font-size: 1.125rem; /* サイズを大きく調整 */
-  line-height: 1.75;
-  margin-bottom: 0.5rem;
+  @apply text-base md:text-lg leading-relaxed mb-2;
 }
 
+/* リンク */
 a {
-  color: #1e40af;
-  text-decoration: underline;
+  @apply text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors;
 }
 
-a:hover {
-  color: #1d4ed8;
+/* スクロールバーのカスタマイズ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.text-sm.text-gray-500.mb-4 {
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin-bottom: 1rem;
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
 }
 
-.text-sm.text-gray-500.mb-4 .font-medium {
-  font-weight: 500;
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+/* カード効果 */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+/* グラデーションテキスト */
+.gradient-text {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+}
+
+/* ニュース詳細ページのコンテンツ */
+.html-content {
+  @apply prose prose-lg dark:prose-invert max-w-none;
+}
+
+.html-content h1 {
+  @apply text-3xl md:text-4xl font-bold mb-4 mt-8 dark:text-white;
+}
+
+.html-content h2 {
+  @apply text-2xl md:text-3xl font-bold mb-3 mt-6 dark:text-white;
+}
+
+.html-content h3 {
+  @apply text-xl md:text-2xl font-bold mb-2 mt-4 dark:text-white;
+}
+
+.html-content p {
+  @apply text-gray-700 dark:text-gray-300 leading-relaxed mb-4;
+}
+
+.html-content ul {
+  @apply list-disc pl-6 mb-4 space-y-2;
+}
+
+.html-content ol {
+  @apply list-decimal pl-6 mb-4 space-y-2;
+}
+
+.html-content blockquote {
+  @apply border-l-4 border-blue-500 pl-4 py-2 my-4 bg-blue-50 dark:bg-blue-900/20 italic;
 }
 
 .html-content hr {
-  border: none;
-  border-top: 1px solid #e5e7eb;
-  margin: 2rem 0;
+  @apply border-none border-t border-gray-300 dark:border-gray-700 my-8;
 }
 
-/* 利用規約ページのスタイル */
+.html-content strong {
+  @apply font-bold text-gray-900 dark:text-white;
+}
+
+.html-content code {
+  @apply bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm;
+}
+
+/* 利用規約・プライバシーポリシー */
 .terms-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  background-color: #f9fafb;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  @apply max-w-4xl mx-auto p-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg;
 }
 
-.terms-container h1, .terms-container h2, .terms-container h3 {
-  color: #1f2937;
+.terms-container h1,
+.terms-container h2,
+.terms-container h3 {
+  @apply text-gray-900 dark:text-white;
 }
 
 .terms-container p {
-  color: #4b5563;
+  @apply text-gray-600 dark:text-gray-400;
 }
 
-.terms-container ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
+/* フッター */
+footer {
+  @apply bg-gray-800 dark:bg-gray-900 text-white py-6 mt-auto;
 }
 
-.terms-container li {
-  margin-bottom: 0.5rem;
+/* ローディングアニメーション */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(to right, #f0f0f0 4%, #e0e0e0 25%, #f0f0f0 36%);
+  background-size: 1000px 100%;
+}
+
+/* カスタムアニメーション定義 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

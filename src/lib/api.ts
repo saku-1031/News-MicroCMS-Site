@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { isDevelopment, fetchMockArticle, fetchMockArticles } from './mockApi';
 
 export interface Article { // Article型をエクスポート
   id: string;
@@ -17,6 +18,12 @@ const apiClient = axios.create({
 });
 
 export const fetchArticle = async (id: string): Promise<{ contents: Article[] } | null> => {
+  // 開発環境ではモックデータを使用
+  if (isDevelopment()) {
+    console.log('📚 開発モード: サンプルデータを使用しています');
+    return fetchMockArticle(id);
+  }
+
   try {
     const response = await apiClient.get('/blogs', {
       params: {
@@ -28,11 +35,19 @@ export const fetchArticle = async (id: string): Promise<{ contents: Article[] } 
     return article ? { contents: [article] } : null;
   } catch (error) {
     console.error('Error fetching article:', error);
-    return null;
+    // エラー時はモックデータにフォールバック
+    console.log('⚠️ API接続エラー: サンプルデータを表示します');
+    return fetchMockArticle(id);
   }
 };
 
 export const fetchArticles = async (): Promise<{ contents: Article[] } | null> => {
+  // 開発環境ではモックデータを使用
+  if (isDevelopment()) {
+    console.log('📚 開発モード: サンプルデータを使用しています');
+    return fetchMockArticles();
+  }
+
   try {
     const response = await apiClient.get('/blogs', {
       params: {
@@ -42,6 +57,8 @@ export const fetchArticles = async (): Promise<{ contents: Article[] } | null> =
     return response.data as { contents: Article[] };
   } catch (error) {
     console.error('Error fetching articles:', error);
-    return null;
+    // エラー時はモックデータにフォールバック
+    console.log('⚠️ API接続エラー: サンプルデータを表示します');
+    return fetchMockArticles();
   }
 };
